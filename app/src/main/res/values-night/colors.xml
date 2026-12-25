@@ -1,0 +1,4 @@
+﻿<resources>
+    <!-- Dark starting window: Carbon Black field matching the app theme. -->
+    <color name="splash_background">#101010</color>
+</resources>

@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="true">
+        <!-- Debug-only Step 26B-2A JNI smoke harness. Never present in release builds. -->
+        <activity
+            android:name=".debug.NativeSmokeActivity"
+            android:exported="true" />
+
+        <!--
+            Debug-only Segment 2C local profile harness. Imports a shared profile
+            from app-private storage via `run-as` for physical-device testing and
+            never persists or logs profile content. Never present in release builds.
+        -->
+        <activity
+            android:name=".debug.LocalProfileTestActivity"
+            android:exported="true" />
+    </application>
+</manifest>

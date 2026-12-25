@@ -1,0 +1,9 @@
+﻿<resources>
+    <!-- Android 12+ splash on the dark system theme. -->
+    <style name="Theme.TahmidxVpn.Starting" parent="Theme.TahmidxVpn">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>

@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Splash mark: the official RewireVPN symbol on the Carbon Black field. -->
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="20.52"
+        android:translateY="20.52">
+        <path
+            android:fillColor="#FFF5F5F2"
+            android:pathData="M16.6 87V54.2C16.6 31.2 34.9 13.5 57.6 13.5H84V32.6H58C44.3 32.6 35.7 41.8 35.7 55.1V87Z" />
+        <path
+            android:fillColor="#FFC8FF00"
+            android:pathData="M43.75 86.15V58C43.75 48.202 50.7916 40.75 60.05 40.75H83.45V51.2H60.05C56.7272 51.2 54.2 54.1376 54.2 58V86.15Z" />
+        <path
+            android:fillColor="#FFC8FF00"
+            android:pathData="M83.8 77.55A9.9 9.9 0 1 0 64 77.55A9.9 9.9 0 1 0 83.8 77.55Z" />
+    </group>
+</vector>

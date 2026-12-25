@@ -1,0 +1,13 @@
+<resources>
+    <!-- Adaptive icon background: Carbon Black field from the V5 identity. -->
+    <color name="ic_launcher_background">#101010</color>
+
+    <!-- Starting window uses the Porcelain White field; values-night overrides it. -->
+    <color name="splash_background">#F5F5F2</color>
+
+    <!-- Official RewireVPN V5 palette. -->
+    <color name="brand_carbon">#101010</color>
+    <color name="brand_porcelain">#F5F5F2</color>
+    <color name="brand_lime">#C8FF00</color>
+    <color name="brand_silver">#B4B4BC</color>
+</resources>

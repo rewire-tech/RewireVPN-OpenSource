@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-25",
+  "scope": "RewireVPN Open Source v0.9.0 ARM64/ARM32 OpenVPN 3 Core build inputs",
+  "toolchain": {
+    "ndk": "27.0.12077973",
+    "cmake": "3.22.1",
+    "ninja": "1.10.2",
+    "androidApi": 26,
+    "abi": "arm64-v8a, armeabi-v7a",
+    "jdk": "21"
+  },
+  "openvpn3": {
+    "tag": "release/3.11.8",
+    "annotatedTagObject": "d49512b558c8c2624232ee798056db2852f3210b",
+    "commit": "4f3bdef73245d4ee9e8216c5d65baccc9568f6ef",
+    "version": "3.11.8",
+    "sourceUrl": "https://codeload.github.com/OpenVPN/openvpn3/tar.gz/4f3bdef73245d4ee9e8216c5d65baccc9568f6ef",
+    "archiveSize": 2329727,
+    "archiveSha256": "522faf3f7485117423a9c398606062105c4453c11d4d5ebab45e7c209cc3a9ef",
+    "license": "MPL-2.0 OR AGPL-3.0-only WITH openvpn3-openssl-exception",
+    "selectedLicense": "MPL-2.0",
+    "appliedPatches": [
+      {
+        "file": "openvpn3/patches/0001-mbedtls-3.6-client-certificate-hostname.patch",
+        "files": [
+          "openvpn/mbedtls/ssl/sslctx.hpp"
+        ],
+        "reason": "mbed TLS 3.6 requires an explicit client hostname decision before it will verify a peer certificate; OpenVPN verifies identity through remote-cert-tls and verify-x509-name, so the backend now records that decision. Chain and trust verification are unchanged.",
+        "appliedBy": "build-openvpn3-arm64.ps1"
+      }
+    ],
+    "status": "built-arm64-v8a-and-armeabi-v7a"
+  },
+  "dependencies": {
+    "mbedtls": {
+      "version": "3.6.7",
+      "tag": "mbedtls-3.6.7",
+      "annotatedTagObject": "627361b09e6f6e3eac756297a370a591cf310ab9",
+      "commit": "068ff080b369adfac81509f9b57b2afabaf82dc5",
+      "archiveUrl": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2",
+      "archiveSize": 5473689,
+      "archiveSha256": "a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6",
+      "officialChecksumFile": "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7-sha256sum.txt",
+      "license": "Apache-2.0 OR GPL-2.0-or-later",
+      "selectedLicense": "Apache-2.0",
+      "status": "built-and-linked-arm64-v8a-and-armeabi-v7a",
+      "notes": "LTS branch supported to at least March 2027; Python 3 optional and absent; no pkg-config required."
+    },
+    "asio": {
+      "version": "1.24.0",
+      "tag": "asio-1-24-0",
+      "annotatedTagObject": "01beb476d90ea974bd04bc589dec1f8b52584e65",
+      "commit": "147f7225a96d45a2807a64e443177f621844e51c",
+      "sourceUrl": "https://codeload.github.com/chriskohlhoff/asio/tar.gz/asio-1-24-0",
+      "archiveSize": 2902485,
+      "archiveSha256": "cbcaaba0f66722787b1a7c33afe1befb3a012b5af3ad7da7ff0f6b8c9b7a8a5b",
+      "scaChecksumNote": "Hash matches ASIO_CSUM published in OpenVPN deps/lib-versions at the pinned commit.",
+      "license": "Boost Software License 1.0",
+      "licensePathAtTag": "asio/LICENSE_1_0.txt",
+      "status": "acquired-header-only"
+    },
+    "lz4": {
+      "version": "1.10.0",
+      "tag": "v1.10.0",
+      "commit": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+      "sourceUrl": "https://codeload.github.com/lz4/lz4/tar.gz/v1.10.0",
+      "archiveSize": 387114,
+      "archiveSha256": "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b",
+      "license": "BSD 2-Clause",
+      "licensePathAtTag": "lib/LICENSE",
+      "status": "built-arm64-v8a-and-armeabi-v7a"
+    },
+    "jsoncpp": {
+      "version": "1.9.8",
+      "tag": "1.9.8",
+      "commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+      "sourceUrl": "https://codeload.github.com/open-source-parsers/jsoncpp/tar.gz/1.9.8",
+      "archiveSize": 220066,
+      "archiveSha256": "51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904",
+      "license": "Public domain / MIT",
+      "licensePathAtTag": "LICENSE",
+      "status": "built-arm64-v8a-and-armeabi-v7a"
+    },
+    "xxhash": {
+      "required": false,
+      "reason": "Only used by OpenVPN unit tests"
+    }
+  },
+  "compatibility": {
+    "mbedtls36WithOpenvpn3118": "compiled and linked for arm64-v8a and armeabi-v7a; physical-device tunnel testing not performed for the open-source edition",
+    "jniSurface": "production OpenVPN 3 engine JNI (TunBuilderBase + connect) plus debug-only diagnostic harness",
+    "openvpnCompileDefinitions": [
+      "ASIO_STANDALONE",
+      "USE_ASIO",
+      "HAVE_LZ4",
+      "USE_MBEDTLS"
+    ]
+  },
+  "buildOutputs": {
+    "lz4": {
+      "installPrefix": "install/lz4-1.10.0/arm64-v8a",
+      "liblz4.a": 1548746
+    },
+    "jsoncpp": {
+      "installPrefix": "install/jsoncpp-1.9.8/arm64-v8a",
+      "libjsoncpp.a": 4333632
+    },
+    "openvpn3": {
+      "library": "build/openvpn3-arm64-v8a/libtahmidx_openvpn3.so",
+      "size": 21055344,
+      "abi": "AArch64",
+      "needed": [
+        "liblog.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "dynamicSymbols": 390,
+      "jniSymbols": [
+        "Java_com_tahmidx_vpn_nativebridge_OpenVpn3Diagnostics_nativeVersion",
+        "Java_com_tahmidx_vpn_nativebridge_OpenVpn3Diagnostics_nativeEvalConfig"
+      ],
+      "loadAlignment": "0x4000",
+      "runtimeExecuted": false
+    }
+  }
+}

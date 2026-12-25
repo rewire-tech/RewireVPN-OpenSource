@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Rewire VPN</string>
+    <string name="vpn_notification_channel">Rewire VPN connection</string>
+    <string name="vpn_notification_active">Rewire VPN is active</string>
+    <string name="vpn_notification_speeds">↓ %1$s   ↑ %2$s</string>
+    <string name="vpn_notification_measuring">Connected · measuring…</string>
+    <string name="vpn_notification_speed_unavailable">Connected · speed unavailable</string>
+    <string name="vpn_engine_unavailable">VPN engine setup is not available yet.</string>
+    <string name="social_brand_title">Rewire VPN community</string>
+    <string name="social_brand_tagline">By TahmidX Rewire</string>
+    <string name="settings_about_supporting">Rewire VPN · TahmidX Rewire</string>
+    <string name="privacy_title">Privacy &amp; Protection</string>
+    <string name="privacy_subtitle">Ad blocking, DNS, split tunnelling and kill switch</string>
+</resources>

@@ -1,0 +1,9 @@
+﻿<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Android 12+ system splash: branded mark on the light system theme. -->
+    <style name="Theme.TahmidxVpn.Starting" parent="Theme.TahmidxVpn">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark_light</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+</resources>

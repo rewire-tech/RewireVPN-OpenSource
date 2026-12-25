@@ -1,0 +1,48 @@
+# Gradle / Android local state
+.gradle/
+.gradle-user-home/
+.android-user-home/
+.kotlin/
+build/
+**/build/
+.cxx/
+**/.cxx/
+captures/
+externalNativeBuild/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+*.apks
+*.idsig
+
+# Signing material and secrets (never commit)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+secrets.properties
+keystore.properties
+.env
+.env.*
+*.properties.local
+
+# Native dependency generated inputs/outputs
+third_party/downloads/
+third_party/src/
+third_party/build/
+third_party/install/
+
+# Local logs, profiles and verification scratch
+*.log
+*.hprof
+*.ovpn
+*.profile
+source-verification/
+verification-cache/
+release-output/
+
+# Internal progress file (kept locally, not part of the public repository)
+OPEN_SOURCE_PROGRESS.md

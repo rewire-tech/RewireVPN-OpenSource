@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  android:
+    name: Android native build, tests and lint
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Locate preinstalled Android SDK
+        shell: pwsh
+        run: |
+          $candidates = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, 'C:\Android\android-sdk') | Where-Object { $_ -and (Test-Path $_) }
+          if (-not $candidates) { throw 'Android SDK not found on runner' }
+          $sdk = $candidates[0]
+          "ANDROID_HOME=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ANDROID_SDK_ROOT=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Using Android SDK: $sdk"
+      - name: Install pinned Android SDK components
+        shell: pwsh
+        run: |
+          $sdk = $env:ANDROID_HOME
+          $sdkmanager = Get-ChildItem (Join-Path $sdk 'cmdline-tools') -Recurse -Filter sdkmanager.bat -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $sdkmanager) { throw 'sdkmanager.bat not found in Android SDK cmdline-tools' }
+          1..20 | ForEach-Object { 'y' } | & $sdkmanager.FullName --sdk_root=$sdk --licenses
+          & $sdkmanager.FullName --sdk_root=$sdk "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1"
+          if ($LASTEXITCODE -ne 0) { throw "sdkmanager failed with exit code $LASTEXITCODE" }
+      - name: Build pinned native OpenVPN engines (ARM64 + ARMv7)
+        shell: pwsh
+        run: |
+          $sdk = $env:ANDROID_HOME
+          $ndk = Join-Path $sdk 'ndk\27.0.12077973'
+          $cmake = Join-Path $sdk 'cmake\3.22.1\bin\cmake.exe'
+          $ninja = Join-Path $sdk 'cmake\3.22.1\bin\ninja.exe'
+          Set-Location third_party
+          ./build-mbedtls-arm64.ps1 -Abi arm64-v8a -NdkRoot $ndk -CmakePath $cmake -NinjaPath $ninja
+          ./build-openvpn3-arm64.ps1 -Abi arm64-v8a -NdkRoot $ndk -CmakePath $cmake -NinjaPath $ninja
+          ./build-mbedtls-arm64.ps1 -Abi armeabi-v7a -NdkRoot $ndk -CmakePath $cmake -NinjaPath $ninja
+          ./build-openvpn3-arm64.ps1 -Abi armeabi-v7a -NdkRoot $ndk -CmakePath $cmake -NinjaPath $ninja
+      - name: Unit tests, lint and debug APK
+        shell: pwsh
+        run: |
+          ./gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --console=plain
+      - name: Upload debug APK (workflow artifact only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewirevpn-open-source-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
