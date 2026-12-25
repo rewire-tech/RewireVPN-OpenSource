@@ -1,6 +1,6 @@
 # Contributing to RewireVPN Open Source
 
-Thank you for helping improve the standalone open-source client. This project is in final v0.9.0-oss release preparation; please keep changes focused and avoid unrelated redesigns or new dependencies without discussion. The public repository target is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (publication pending final license approval).
+Thank you for helping improve the standalone open-source client. This project is released as v0.9.0-oss; please keep changes focused and avoid unrelated redesigns or new dependencies without discussion. The public repository is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource).
 
 ## Ground rules
 
@@ -42,7 +42,7 @@ Follow [`docs/BUILD.md`](docs/BUILD.md). Quick checklist:
 
 ## License of contributions
 
-Rewire-owned code licensing is pending owner approval (recommended GPL-3.0-or-later). Do not submit code you cannot license under the eventual approved project license. By contributing you confirm you have the right to submit the change and it contains no third-party code without compatible licensing and attribution. See [`LICENSING.md`](LICENSING.md).
+Rewire-owned code is licensed under GPL-3.0-or-later, Copyright (C) 2026 Rewire. By contributing you agree your contribution is provided under the project license (GPL-3.0-or-later) and confirm you have the right to submit it and that it contains no third-party code without compatible licensing and attribution. See [`LICENSING.md`](LICENSING.md).
 
 ## Security issues
 

@@ -1,4 +1,4 @@
-# Contributor Covenant Code of Conduct
+﻿# Contributor Covenant Code of Conduct
 
 ## Our pledge
 
@@ -37,7 +37,7 @@ This Code of Conduct applies within all project spaces, and also applies when an
 
 ## Reporting and enforcement
 
-Instances of abusive, harassing or otherwise unacceptable behavior may be reported privately to the project maintainers through the repository's private contact/security channel at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (for example, a GitHub Security Advisory or the maintainers' published profile contact) once the repository is published. Do not use public issue threads for sensitive reports. All complaints will be reviewed and investigated promptly and fairly, and maintainers will respect the privacy and security of the reporter.
+Instances of abusive, harassing or otherwise unacceptable behavior may be reported privately to the project maintainers through the repository's private contact/security channel at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (for example, a GitHub Security Advisory or the maintainers' published profile contact). Do not use public issue threads for sensitive reports. All complaints will be reviewed and investigated promptly and fairly, and maintainers will respect the privacy and security of the reporter.
 
 ## Attribution
 

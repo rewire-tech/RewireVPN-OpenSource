@@ -1,17 +1,17 @@
-# Security Policy
+﻿# Security Policy
 
 ## Supported version
 
 | Version | Status |
 |---|---|
-| `0.9.0-oss` (`com.tahmidx.vpn.community`) | Review candidate — security fixes accepted for the open-source edition |
+| `0.9.0-oss` (`com.tahmidx.vpn.community`) | Supported - security fixes accepted for the open-source edition |
 | Official production `0.9.0` (`com.tahmidx.vpn`) | Not maintained in this repository; report through the official RewireVPN channel |
 
 ## Reporting a vulnerability
 
 **Please do not open a public issue containing vulnerability details, exploit code, credentials or private keys.**
 
-Once the repository is published at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource), report vulnerabilities privately through GitHub's Security Advisories for that repository (https://github.com/rewire-tech/RewireVPN-OpenSource/security/advisories/new). Do not open public issues for vulnerabilities and do not send reports to unrelated addresses. Include:
+Report vulnerabilities at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource), report vulnerabilities privately through GitHub's Security Advisories for that repository (https://github.com/rewire-tech/RewireVPN-OpenSource/security/advisories/new). Do not open public issues for vulnerabilities and do not send reports to unrelated addresses. Include:
 
 - affected version/commit and component (Kotlin app, JNI/OpenVPN integration, profile import/storage, build scripts, documentation);
 - steps to reproduce and impact;

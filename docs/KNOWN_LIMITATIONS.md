@@ -27,7 +27,8 @@ This is a final-review candidate for the open-source edition. Limitations are do
 
 ## Licensing / publication
 
-- **Final license not yet applied.** Rewire-owned code remains unlicensed pending owner approval of the recommended GPL-3.0-or-later. The source archive/website staging package is a **review candidate** until approval.
-- **Third-party compliance for the official production APK is separate.** Publishing this gate-free edition's source does not satisfy corresponding-source/notice obligations for the production binary (`com.tahmidx.vpn`). The owner must separately address production source/notice distribution (see `LICENSING.md`).
-- **Public repository and source CDN are not live/verified yet.** The confirmed repository target is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (account `rewire-tech`, default branch `main`, tag `v0.9.0-oss`); it has not been created/pushed publicly pending final license approval. The source CDN upload/live URL is also pending; website download actions stay disabled until configured and verified.
+- **Final license applied.** Rewire-owned public client source is licensed under GPL-3.0-or-later, Copyright (C) 2026 Rewire (`LICENSE`, `COPYRIGHT`). Third-party notices/license texts are preserved in `THIRD_PARTY_NOTICES.md` and `licenses/`.
+- **Production APK licensing resolved separately.** The official production binary release (`v0.9.0-official-apks`) distinguishes the official `com.tahmidx.vpn` APKs from this gate-free community source and attaches the corresponding production source archive + third-party notices package; see `OFFICIAL_BINARY_LICENSING.md`.
+- **Repository is public** at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) with releases `v0.9.0-oss` (open-source source) and `v0.9.0-official-apks` (official production binaries).
+- **Source CDN URL is not live/verified yet.** The source archive still requires owner CDN upload and live URL/checksum verification; website download actions stay disabled until configured and verified.
 - **Brand/mark use** is governed by `TRADEMARKS.md`; modified redistributions must not imply official endorsement or use the production package ID.

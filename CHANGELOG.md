@@ -2,7 +2,7 @@
 
 All notable changes to the open-source edition are recorded here. This edition is based on RewireVPN v0.9.0 — Rewire Glass 2.0.
 
-## [0.9.0-oss] — 2026-12-25 — Review candidate (license pending)
+## [0.9.0-oss] — 2026-12-25 — Official GPL-3.0-or-later open-source release
 
 ### Added / adapted for standalone use
 
@@ -34,4 +34,4 @@ All notable changes to the open-source edition are recorded here. This edition i
 
 - No new physical-device VPN tunnel test was performed for this modified edition; see `docs/KNOWN_LIMITATIONS.md`.
 - Username/password OpenVPN authentication is deferred and rejected explicitly.
-- Final license is not yet applied; public publication awaits owner approval and separate production-APK corresponding-source/notice compliance.
+- Final license finalized: GPL-3.0-or-later, Copyright (C) 2026 Rewire (`LICENSE`, `COPYRIGHT`); third-party notices preserved. Official production APKs are released separately under `v0.9.0-official-apks` with corresponding source and third-party notices assets (see `OFFICIAL_BINARY_LICENSING.md`).

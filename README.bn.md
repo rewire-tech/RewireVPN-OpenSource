@@ -8,7 +8,7 @@
 
 - **পাবলিক সংস্করণের অ্যাপ্লিকেশন আইডি:** `com.tahmidx.vpn.community`
 - **বেস ভার্সন:** `0.9.0` (`versionCode 11`), Rewire Glass 2.0
-- **রিপোজিটরি:** [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (নির্ধারিত লক্ষ্য URL; চূড়ান্ত লাইসেন্স অনুমোদনের আগে প্রকাশ করা হবে না)
+- **রিপোজিটরি:** [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource)
 - **অফিশিয়াল ওয়েবসাইট:** [https://vpn.rewire.bd](https://vpn.rewire.bd)
 
 > **গুরুত্বপূর্ণ:** এটি অফিশিয়াল প্রোডাকশন APK (`com.tahmidx.vpn`)-এর হুবহু সোর্স স্ন্যাপশট নয়। ওপেন-সোর্স সংস্করণে বাধ্যতামূলক সোশ্যাল মিডিয়া ফলো গেট এবং প্রাইভেট রিওয়্যার ব্যাকএন্ড/ক্যাটালগ সরানো হয়েছে; ব্যবহারকারীর ইমপোর্ট করা প্রোফাইল ডিভাইসেই এনক্রিপ্ট করে সংরক্ষিত হয়।
@@ -108,9 +108,13 @@ OpenVPN 3 Core ইঞ্জিন ও তার ডিপেন্ডেন্�
 - নিরাপত্তা রিপোর্ট: [`SECURITY.md`](SECURITY.md) — পাবলিক ইস্যুতে দুর্বলতার বিস্তারিত দেবেন না; প্রকৃত প্রোফাইল/কী/পাসওয়ার্ড পাঠাবেন না।
 - গোপনীয়তা: [`PRIVACY.md`](PRIVACY.md) — কোনো অ্যানালিটিক্স/বিজ্ঞাপন/ট্র্যাকিং SDK নেই; প্রোফাইল, ইউজেজ, স্পিড-টেস্ট হিস্ট্রি ও পছন্দ ডিভাইসেই থাকে।
 
-## লাইসেন্স অবস্থা
+## লাইসেন্স
 
-**মালিকের অনুমোদনের অপেক্ষায়।** রিওয়্যার-মালিকানাধীন সোর্স এখনো চূড়ান্ত লাইসেন্সে প্রকাশ করা হয়নি। প্রস্তাবিত লাইসেন্স **GPL-3.0-or-later**; দেখুন [`LICENSING.md`](LICENSING.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) এবং `LICENSE-PROPOSED-GPL-3.0.txt` (এখনো প্রয়োগ করা হয়নি)। থার্ড-পার্টি নোটিশ ও লাইসেন্স টেক্সট [`licenses/`](licenses/)-এ আছে।
+RewireVPN Open Source **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**-এর অধীনে লাইসেন্সকৃত।
+
+**Copyright (C) 2026 Rewire.**
+
+দেখুন [`LICENSE`](LICENSE), [`COPYRIGHT`](COPYRIGHT), [`LICENSING.md`](LICENSING.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) এবং [`licenses/`](licenses/)। থার্ড-পার্টি কম্পোনেন্টগুলো তাদের নিজ নিজ লাইসেন্স ও নোটিশের অধীনেই থাকবে। আলাদা অফিশিয়াল প্রোডাকশন APK রিলিজ ও তার corresponding-source/notices [`OFFICIAL_BINARY_LICENSING.md`](OFFICIAL_BINARY_LICENSING.md)-এ documented।
 
 ## জানা সীমাবদ্ধতা
 

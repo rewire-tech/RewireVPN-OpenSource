@@ -1,0 +1,9 @@
+RewireVPN Open Source
+Copyright (C) 2026 Rewire
+
+Rewire-owned source code in this repository is licensed under the GNU General
+Public License, version 3 or (at your option) any later version
+(GPL-3.0-or-later). The full license text is in LICENSE.
+
+Third-party components remain under their respective licenses and notices, which
+are preserved in THIRD_PARTY_NOTICES.md and the licenses/ directory.

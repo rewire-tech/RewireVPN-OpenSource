@@ -48,4 +48,4 @@ Gradle `8.10.2`, Android Gradle Plugin `8.8.2`, Kotlin Gradle plugin/Compose com
 
 ## License status of Rewire-owned code
 
-Rewire-owned source code is **not yet licensed for public publication**. See [`LICENSING.md`](LICENSING.md) for the proposed GPL-3.0-or-later recommendation and the separate production-APK source/notice obligations. `LICENSE-PROPOSED-GPL-3.0.txt` is a proposal only.
+Rewire-owned public client source code is licensed under **GPL-3.0-or-later**, copyright **Copyright (C) 2026 Rewire**; see [`LICENSE`](LICENSE), [`COPYRIGHT`](COPYRIGHT) and [`LICENSING.md`](LICENSING.md). Third-party components remain under their respective licenses above. The separate official production APK binary release, corresponding-source archive and notices package are documented in [`OFFICIAL_BINARY_LICENSING.md`](OFFICIAL_BINARY_LICENSING.md).

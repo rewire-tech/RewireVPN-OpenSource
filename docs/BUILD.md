@@ -1,4 +1,4 @@
-# Building RewireVPN Open Source
+﻿# Building RewireVPN Open Source
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@
 
 Set `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) to your Android SDK, or create an untracked `local.properties` with `sdk.dir=/path/to/Android/Sdk`. Never commit `local.properties`.
 
-The public repository target is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (default branch `main`, release tag `v0.9.0-oss`). Once published, clone it with:
+The public repository target is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (default branch `main`, release tag `v0.9.0-oss`). Clone it with:
 
 ```bash
 git clone https://github.com/rewire-tech/RewireVPN-OpenSource.git
@@ -97,8 +97,8 @@ The build enables v1/v2/v3 signing with your key when properties are supplied. N
 
 ## 5. Independence verification
 
-A clean extracted-source build was performed in a separate verification directory with only the public source tree, publicly obtainable dependency archives cached locally and the Gradle cache; it did not use the private production project, production signing keys or private endpoints. See `docs/KNOWN_LIMITATIONS.md` and the release verification report for the exact scope (the test used a warm Gradle cache and local copies of the five pinned archives; a fully network-cache-free cold build was not run).
+A clean extracted-source build was performed in a separate verification directory with only the public source tree, publicly obtainable dependency archives cached locally and the Gradle cache; it did not use the private production project, production signing keys or private endpoints. See `docs/KNOWN_LIMITATIONS.md` and the release verification report for the exact scope (the test used a warm Gradle cache and local copies of the five pinned archives; a fully network-cache-free cold build was not run). GitHub Actions CI run `51776858610` passed both the Gitleaks secret-scan job and the Windows Android native build/tests/lint/debug-APK job; check the repository Actions page for newer run status.
 
 ## 6. CI notes
 
-`.github/workflows/ci.yml` runs secret scanning (Gitleaks) and a Windows Android job that locates the preinstalled Android SDK, installs the pinned platform/build-tools/NDK/CMake, builds both native ABIs from the pinned public sources, runs debug unit tests/lint and assembles a debug APK. The workflow has read-only repository permissions and does not publish binaries or create releases. It was executed successfully on GitHub Actions for the private repository (secret scan + Windows Android job, run `51776858610`). Native builds on hosted CI can take around 10–12 minutes; if NDK/CMake installation is unavailable in a fork's CI environment, the native build is the documented prerequisite to run locally.
+`.github/workflows/ci.yml` runs secret scanning (Gitleaks) and a Windows Android job that locates the preinstalled Android SDK, installs the pinned platform/build-tools/NDK/CMake, builds both native ABIs from the pinned public sources, runs debug unit tests/lint and assembles a debug APK. The workflow has read-only repository permissions and does not publish binaries or create releases. It was executed successfully on GitHub Actions for the private repository (secret scan + Windows Android job, run `51776858610`). Native builds on hosted CI can take around 10â€“12 minutes; if NDK/CMake installation is unavailable in a fork's CI environment, the native build is the documented prerequisite to run locally.

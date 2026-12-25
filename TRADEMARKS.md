@@ -1,4 +1,4 @@
-# Trademarks and Brand Assets
+﻿# Trademarks and Brand Assets
 
 The RewireVPN name, RewireVPN logo, Rewire Glass visual identity, launcher icons and brand artwork are project/brand assets of the RewireVPN project owner. Their inclusion in this source repository does not grant a trademark license beyond identifying the origin of the software and complying with applicable open-source copyright/license notices.
 
@@ -16,4 +16,4 @@ Do not use the RewireVPN name, logo or visual identity in a way that suggests yo
 
 The official production app (`com.tahmidx.vpn`) and the official website `https://vpn.rewire.bd` remain separate Rewire products. This open-source repository does not grant rights to the production backend, operational Rewire VPN servers/profiles, private credentials or production release artifacts.
 
-For brand-use questions, contact the repository owner through the published maintainer channel at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) once the repository is published. No contact address is invented here.
+For brand-use questions, contact the repository owner through the published maintainer channel at [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource). No contact address is invented here.

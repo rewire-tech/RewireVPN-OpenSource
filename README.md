@@ -8,7 +8,7 @@
 
 - **Public edition application ID:** `com.tahmidx.vpn.community`
 - **Base version:** `0.9.0` (`versionCode 11`), Rewire Glass 2.0
-- **Repository:** [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (configured target; publication pending final license approval)
+- **Repository:** [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource)
 - **Official website:** [https://vpn.rewire.bd](https://vpn.rewire.bd)
 
 > **Important:** This is **not** the exact source snapshot of the official production APK (`com.tahmidx.vpn`). The open-source edition removes the mandatory social media follow gate and the private Rewire backend/catalog, and stores user-imported profiles locally. See [Differences from the official production edition](#differences-from-the-official-production-edition).
@@ -134,9 +134,13 @@ See [`SECURITY.md`](SECURITY.md). Please report vulnerabilities privately throug
 
 See [`PRIVACY.md`](PRIVACY.md). The app has no analytics, advertising or tracking SDKs. Profile contents, usage totals, speed-test history and preferences stay on the device. Optional internet endpoints (the VPN server in your imported profile, Cloudflare speed-test endpoints, an IP echo service and selected DNS resolvers) are contacted only for their user-facing functions.
 
-## License status
+## License
 
-**Pending owner approval.** Rewire-owned source is not yet released under a final license. The recommended license for owner approval is **GPL-3.0-or-later**; see [`LICENSING.md`](LICENSING.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the proposed text in `LICENSE-PROPOSED-GPL-3.0.txt` (not yet applied). Third-party notices and license texts are in [`licenses/`](licenses/).
+RewireVPN Open Source is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
+
+**Copyright (C) 2026 Rewire.**
+
+See [`LICENSE`](LICENSE), [`COPYRIGHT`](COPYRIGHT), [`LICENSING.md`](LICENSING.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/). Third-party components remain under their respective licenses and notices. The separate official production APK binary release and its corresponding-source/notices are documented in [`OFFICIAL_BINARY_LICENSING.md`](OFFICIAL_BINARY_LICENSING.md).
 
 ## Known limitations
 

@@ -1,70 +1,45 @@
 # Licensing
 
-Status: **licensing review prepared — final license choice is pending owner approval.**
-The file [`LICENSE-PROPOSED-GPL-3.0.txt`](LICENSE-PROPOSED-GPL-3.0.txt) is a **proposal only** and has not been applied as the project's active license. Until the owner approves and applies a license, Rewire-owned source in this workspace should be treated as all-rights-reserved and must not be publicly published as an officially licensed release.
+Status: **final license approved and applied for Rewire-owned public client code; third-party notices preserved; official production binary source/notice obligations resolved through the separate official binary release.**
 
-This document is an engineering license audit, not legal advice. It records the actual dependencies and obligations observed in this source tree.
+## Final project license
 
-## Recommendation for owner approval
+- **License:** GNU General Public License v3.0 or later (`GPL-3.0-or-later`, SPDX: `GPL-3.0-or-later`).
+- **Copyright notice:** `Copyright (C) 2026 Rewire`.
+- **Full license text:** [`LICENSE`](LICENSE) (GNU GPL v3, 29 June 2007; verbatim).
+- **Copyright/notice statement:** [`COPYRIGHT`](COPYRIGHT).
+- Applies to original Rewire-owned source code in this repository unless a file states otherwise. Third-party components remain under their own licenses and notices.
 
-**Recommended license for Rewire-owned code: GNU General Public License v3.0 or later (`GPL-3.0-or-later`, SPDX: `GPL-3.0-or-later`).**
+### Ownership and compatibility verification basis
 
-### Why GPL-3.0-or-later
+- **Ownership:** verified through the authorized Rewire project owner/repository account `rewire-tech` instruction that Rewire-owned client code is to be released under GPL-3.0-or-later with `Copyright (C) 2026 Rewire`. Rewire-owned project source files were checked and contain no conflicting third-party copyright/license headers; third-party files/dependencies remain separately identified.
+- **Compatibility:** GPL-3.0-or-later is compatible with all distributed components actually used: OpenVPN 3 Core under its MPL-2.0 option (MPL-2.0 is compatible with GPLv3 when MPL file-level source/notice obligations are met; no incompatible-secondary-license marker found in the pinned upstream source), mbed TLS under Apache-2.0, Asio under BSL-1.0, lz4 `lib/` under BSD-2-Clause, JsonCpp under Public Domain/MIT, and AndroidX/Kotlin/KotlinX/OkHttp under Apache-2.0. GPLv2 would be incompatible with Apache-2.0; AGPL was unnecessary. See [`docs/DEPENDENCY_LICENSE_INVENTORY.md`](docs/DEPENDENCY_LICENSE_INVENTORY.md).
 
-1. **Compatible with every distributed dependency in the app.** The app links the OpenVPN 3 Core library under its MPL-2.0 option, mbed TLS under Apache-2.0, Asio under BSL-1.0, lz4 under BSD-2-Clause and JsonCpp under Public Domain/MIT. AndroidX, Jetpack Compose, Kotlin, OkHttp and kotlinx libraries are Apache-2.0. Each of those is compatible with GPLv3; MPL-2.0 is compatible with GPLv3 when the MPL-covered files remain under MPL-2.0 and their source is made available (the OpenVPN headers in the pinned source carry no "Incompatible With Secondary Licenses" notice; see `third_party/src/.../LICENSE.md` at the pinned commit and `licenses/openvpn3-LICENSE.md`). Apache-2.0 is compatible with GPLv3 (and not with GPLv2 alone), which is why GPLv3 rather than GPLv2 is appropriate.
-2. **Strong, well-understood copyleft for a security-sensitive VPN client.** It keeps modifications to the client source open when distributed, includes an express patent grant and is widely accepted in the Android/OpenVPN ecosystem.
-3. **Clear patent and source-distribution posture.** GPLv3 pairs naturally with the MPL-2.0/BSD/Apache/BSL/MIT notices already required here and avoids the additional network-use source obligation of AGPL beyond what GPLv3 already requires for distribution.
-4. **`or-later` flexibility.** GPL-3.0-or-later allows the project to adopt a later GPL version if the owner chooses; if the owner prefers a fixed version, `GPL-3.0-only` is also compatible and requires only changing the SPDX identifier/notice.
+## Third-party notices
 
-AGPL-3.0 is not necessary for this Android client (it is not a hosted network service), and MPL-2.0 alone would leave app-specific files weaker than the owner's stated open-source intent. Final selection and any copyright-holder notice remain an owner decision.
+All third-party attribution and license texts are preserved without change:
 
-## Actual third-party licenses found
+- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
+- [`docs/DEPENDENCY_LICENSE_INVENTORY.md`](docs/DEPENDENCY_LICENSE_INVENTORY.md)
+- [`licenses/`](licenses/) — OpenVPN 3 `MPL-2.0.txt`, `openvpn3-LICENSE.md`, `openvpn3-openssl-exception.txt`; mbed TLS `mbedtls-LICENSE.txt` + `Apache-2.0.txt`; Asio `asio-LICENSE_1_0.txt` + `asio-COPYING.txt`; lz4 `lz4-LICENSE.txt`; JsonCpp `jsoncpp-LICENSE.txt`.
+- OpenVPN 3 Core archive URL, SHA-256 and the tracked modification (`third_party/openvpn3/patches/0001-mbedtls-3.6-client-certificate-hostname.patch`) remain in `third_party/manifest.json` and `third_party/`.
 
-| Component | Version / pin | Actual upstream license | Selected option / obligation |
-|---|---|---|---|
-| OpenVPN 3 Core | `release/3.11.8`, commit `4f3bdef…` | `MPL-2.0 OR AGPL-3.0-only WITH openvpn3-openssl-exception` (verified from `openvpn/legal/copyright.hpp` and `LICENSE.md`) | **MPL-2.0 selected** for this build. MPL is file-level copyleft: keep notices/source available for MPL-covered files and publish the tracked modification (`third_party/openvpn3/patches/0001-...patch`) under MPL. The full OpenVPN 3 source archive is not vendored in this repository; exact URL + SHA-256 + patch are in `third_party/manifest.json`. |
-| mbed TLS | `3.6.7` | `Apache-2.0 OR GPL-2.0-or-later` (`LICENSE`) | **Apache-2.0 selected**: include copyright/license text, preserve notices, state changes if modified (none; built unmodified). Full dual-license text retained in `licenses/mbedtls-LICENSE.txt`; Apache-2.0 text in `licenses/Apache-2.0.txt`. |
-| Asio (standalone) | `1.24.0` | Boost Software License 1.0 (`asio/COPYING`, `LICENSE_1_0.txt`) | Include BSL notice/text in source/binary distributions; retained in `licenses/asio-*.txt`. No source modifications. |
-| lz4 | `1.10.0` | BSD-2-Clause for `lib/` (repository root notice says `lib/` BSD-2; other upstream dirs GPL-2.0-or-later) | Only `lib/` is built and linked, under BSD-2-Clause; retain copyright/license in redistributions. `licenses/lz4-LICENSE.txt`. |
-| JsonCpp | `1.9.8` | Public Domain or MIT (dual election) | Treated as MIT option; include copyright/license. `licenses/jsoncpp-LICENSE.txt`. |
-| AndroidX / Jetpack Compose / Lifecycle / DataStore / Activity | BOM `2025.02.00` (Compose UI `1.7.8`, Material3 `1.3.1`), core-ktx `1.15.0`, lifecycle `2.8.7`, datastore `1.1.2`, activity `1.10.0` | Apache-2.0 | Include Apache-2.0 notice/license and NOTICE files where applicable in binary distributions (`licenses/Apache-2.0.txt`). No Java sources vendored. |
-| Kotlin stdlib / coroutines / serialization | Kotlin `2.1.0`; coroutines `1.7.3`; serialization-json `1.7.3` | Apache-2.0 | Same as above. |
-| OkHttp / Okio | `4.12.0` / `3.6.0` | Apache-2.0 | Same as above. |
-| Google Guava `listenablefuture` | `1.0` | Apache-2.0 | Transitive AndroidX dependency. |
-| JUnit / AndroidX test / coroutines-test (test-only) | JUnit `4.13.2`; coroutines-test `1.8.1`; AndroidX test runner/espresso/junit4 | JUnit EPL-1.0; others Apache-2.0 | Test-only, not packaged into the app; not vendored in this source tree. Kept in inventory for completeness. EPL-1.0 is not relied on for any distributed app binary. |
-| Android Gradle Plugin / Kotlin Gradle plugin / Gradle wrapper | AGP `8.8.2`, Kotlin plugin `2.1.0`, Gradle `8.10.2` | Apache-2.0 | Build-time tools downloaded by Gradle wrapper/plugin resolution; not distributed in APKs. |
+## Official production APK licensing and source-distribution resolution
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), [`docs/DEPENDENCY_LICENSE_INVENTORY.md`](docs/DEPENDENCY_LICENSE_INVENTORY.md) and the full texts in [`licenses/`](licenses/).
+The official production APKs (`com.tahmidx.vpn`, version `0.9.0`/`11`) are **separate** from the gate-free public client source in this repository (`com.tahmidx.vpn.community`). Their separate licensing/source-distribution obligations are resolved and documented in [`OFFICIAL_BINARY_LICENSING.md`](OFFICIAL_BINARY_LICENSING.md):
 
-## Fonts, icons and brand assets
+- Rewire-owned production app code is released under the same **GPL-3.0-or-later**, `Copyright (C) 2026 Rewire`.
+- Exact corresponding production source is published as GitHub Release asset **`RewireVPN-v0.9.0-Official-Source.zip`** (1,696,858 bytes, SHA-256 `f1a19486fdda4bb06aaadd3af8a6df5c12432722f5e9e9ef76101cee253bb541`) on the official binary release, together with its manifest.
+- Third-party license texts/notices are delivered as **`RewireVPN-v0.9.0-Official-ThirdPartyNotices.zip`** (39,270 bytes, SHA-256 `2e023b24c70ecdae15652b35f64196a2b50e4644d7618a5f773d591bea435123`) and included in the corresponding source archive.
+- The original production APKs and original `SHA256SUMS.txt` are attached unchanged; no APK was rebuilt, modified, renamed or re-signed.
+- The production backend is separate server-side software not packaged in the APK and is not part of the Android client corresponding source.
+- No production signing key or operational VPN profile is included in any source/notice asset.
 
-- No bundled third-party fonts: the UI uses `FontFamily.SansSerif` (platform system font).
-- App vector drawables and launcher/brand images are project assets supplied with RewireVPN; no third-party icon packs are included. RewireVPN name, logo and visual identity are addressed in [`TRADEMARKS.md`](TRADEMARKS.md).
-- The OpenVPN 3 source archive contains upstream test certificates/keys used only by upstream unit tests; those upstream test fixtures are not included in this repository or app.
+Release URLs:
 
-## Rewire-owned source license status
+- Open-source source release: `https://github.com/rewire-tech/RewireVPN-OpenSource/releases/tag/v0.9.0-oss`
+- Official production APK release: `https://github.com/rewire-tech/RewireVPN-OpenSource/releases/tag/v0.9.0-official-apks`
 
-- **Not yet licensed for public release.** The owner must approve a license and add a final `LICENSE` file and copyright notice to Rewire-owned code. The proposed GPL-3.0 text is kept separately in `LICENSE-PROPOSED-GPL-3.0.txt` to avoid implying it is already applied.
-- If GPL-3.0-or-later is approved, each Rewire-owned source file should receive an SPDX header (for example `SPDX-License-Identifier: GPL-3.0-or-later`) and the repository root should contain the final `LICENSE` plus a short notice in `README.md`. Third-party files and `licenses/` retain their own notices.
+## Public distribution requirements
 
-## Separate obligations for the official production APK (important)
-
-The open-source edition is a modified standalone client (`com.tahmidx.vpn.community`) with the social gate and private backend integration removed. It is **not** the corresponding source snapshot of the official production APK (`com.tahmidx.vpn`, RewireVPN v0.9.0), and publishing this source archive does **not** by itself satisfy every source-distribution obligation that may apply to the production binary.
-
-Before distributing the production APK, the owner should separately:
-
-1. Confirm which license governs the production app and publish the **exact corresponding source** for the production binary (including its Facebook gate and production-specific components) under compatible terms; GPL/MPL/Apache/BSD/BSL obligations apply to the binaries actually distributed.
-2. Make the MPL-2.0 OpenVPN 3 Core source and modifications (if any) available for the production binary, with license text and source-offer path.
-3. Include the Apache-2.0, BSL-1.0, BSD-2-Clause, MIT/Public Domain and other required notices/NOTICE files in production distribution materials. The app's existing release documentation is not a substitute for third-party license notices.
-4. Ensure any production backend deployment and brand/trademark use are separately authorized.
-
-This is an unresolved compliance action for the production release, not a defect in the open-source source archive itself. It must be acknowledged/resolved by the owner before any public publication claiming full compliance.
-
-## Public publication gate
-
-The confirmed repository target is [github.com/rewire-tech/RewireVPN-OpenSource](https://github.com/rewire-tech/RewireVPN-OpenSource) (default branch `main`, release tag `v0.9.0-oss`). Do not create/push the public remote, upload the source archive, deploy the website page, or label the release as officially licensed until the owner approves:
-
-- the final software license (recommended GPL-3.0-or-later) and any copyright holder wording;
-- public repository creation/publication using the confirmed account `rewire-tech` and repository `RewireVPN-OpenSource`;
-- the source archive hosting/upload and website deployment;
-- the separate production-APK corresponding-source/notice plan above.
+Retain `LICENSE`, `COPYRIGHT`, `THIRD_PARTY_NOTICES.md` and `licenses/` in source/binary distributions; preserve MPL-2.0 source availability and tracked patch; include Apache-2.0/BSL-1.0/BSD-2-Clause/MIT notices in binary distributions. No public repository or release is blocked by licensing after these steps; website/CDN deployment still requires owner upload/configuration and live checksum verification.
