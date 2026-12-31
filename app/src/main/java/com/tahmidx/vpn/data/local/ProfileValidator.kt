@@ -8,7 +8,7 @@ object ProfileValidator {
         "client", "dev", "dev-type", "proto", "remote", "remote-random", "remote-cert-tls",
         "verify-x509-name", "resolv-retry", "nobind", "persist-key", "persist-tun", "auth",
         "auth-nocache", "cipher", "data-ciphers", "data-ciphers-fallback", "tls-version-min",
-        "tls-cipher", "key-direction", "verb", "mute", "keepalive", "ping", "ping-restart",
+        "tls-cipher", "tls-ciphersuites", "key-direction", "verb", "mute", "keepalive", "ping", "ping-restart",
         "connect-retry", "connect-retry-max", "tun-mtu", "mssfix", "route", "route-delay",
         "redirect-gateway", "dhcp-option", "pull", "pull-filter", "explicit-exit-notify",
         "sndbuf", "rcvbuf", "disable-dco", "tls-client", "hand-window", "link-mtu",

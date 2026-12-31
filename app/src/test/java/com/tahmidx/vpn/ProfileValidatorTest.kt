@@ -16,4 +16,5 @@ class ProfileValidatorTest {
     @Test fun rejectsExternalCertificates() = assertNotNull(ProfileValidator.validate("$valid\nca /tmp/ca.pem"))
     @Test fun rejectsMissingServerValidation() = assertNotNull(ProfileValidator.validate(valid.replace("remote-cert-tls server", "")))
     @Test fun rejectsUnclosedBlock() = assertNotNull(ProfileValidator.validate(valid.replace("</ca>", "")))
+    @Test fun acceptsTls13Ciphersuites() = assertNull(ProfileValidator.validate("$valid\ntls-ciphersuites TLS_AES_256_GCM_SHA384"))
 }
